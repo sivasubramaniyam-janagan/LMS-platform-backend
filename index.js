@@ -3,6 +3,7 @@ import 'dotenv/config';
 import mongoose from "mongoose";
 import StudentRouter from "./routers/studentRouter.js";
 import AuthRouter from "./routers/authRouter.js";
+import cors from "cors";
 
 
 mongoose.connect(process.env.MONGO_URI)
@@ -14,6 +15,7 @@ mongoose.connect(process.env.MONGO_URI)
   });
 
 let app = express();
+app.use(cors());
 app.use(express.json());
 
 

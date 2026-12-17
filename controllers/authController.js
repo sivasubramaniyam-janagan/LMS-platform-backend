@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 export async function login(req, res) {
     const email = req.body.email.toLowerCase().trim();
     const { password } = req.body;
-
+    console.log(email, password);
     const [/*admin, teacher,*/ student] = await Promise.all([
      /* Admin.findOne({ email }),
       Teacher.findOne({ email })*/
